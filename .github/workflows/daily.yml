@@ -1,0 +1,36 @@
+# Runs the job finder on GitHub's computers every morning, so your PC can be off.
+name: Job finder
+
+on:
+  schedule:
+    - cron: "17 8 * * *"             # 8:17 every morning
+      timezone: "America/Chicago"
+  workflow_dispatch:                 # adds a "Run workflow" button so you can start it yourself
+
+permissions:
+  contents: read                     # it only needs to read the code
+
+concurrency: job-finder              # never run two at once
+
+jobs:
+  find-jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7    # get the code
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      # Bring back the list of jobs you've already seen, then save the new one at the end.
+      - uses: actions/cache@v6
+        with:
+          path: seen_jobs.json
+          key: seen-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: seen-
+
+      - name: Find jobs and send alerts
+        run: python job_finder.py
+        env:
+          NTFY_CHANNEL: ${{ secrets.NTFY_CHANNEL }}   # your private channel name

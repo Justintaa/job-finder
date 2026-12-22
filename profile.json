@@ -1,0 +1,12 @@
+{
+  "skills": [
+    "Python", "Java", "JavaScript", "SQL", "HTML", "CSS",
+    "React", "Node.js", "Express", "Django", "REST",
+    "PostgreSQL", "MongoDB", "Pandas", "NumPy", "Git", "Docker"
+  ],
+  "max_years_required": 2,
+  "titles_wanted": ["software engineer", "software developer", "web developer", "full stack", "backend", "back end", "frontend", "front end", "programmer", "data engineer", "application developer", "python developer", "java developer"],
+  "titles_to_skip": ["senior", "sr", "staff", "lead", "principal", "manager", "director", "architect", "intern", "internship", "phd", "ii", "iii", "iv"],
+  "cities": ["Chicago", ", IL", "Illinois"],
+  "remote_us_ok": true
+}

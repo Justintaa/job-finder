@@ -1,0 +1,5 @@
+{
+  "greenhouse": ["tastytrade", "akunacapital", "drweng", "imc", "logicgate", "sproutsocial", "stratacareers", "mcmastercarr", "imanage", "affirm", "adyen", "liftoff", "evio", "enova", "project44", "fourkites", "shipbobinc", "arrivelogistics", "flexport", "groupon", "ritual", "optiverus", "jumptrading", "genevatrading", "flowtraders", "chicagotrading", "alphasense", "keepersecurity", "coterieinsurance", "spothero", "toast", "civisanalytics", "stripe", "robinhood", "coinbase", "chime", "block", "samsara", "motive", "doordashusa", "airbnb", "datadog", "mongodb", "elastic", "okta", "twilio", "asana", "reddit", "pinterest", "ziprecruiter", "formic", "dscout", "anthropic"],
+  "lever": ["tovala", "belvederetrading", "valkyrietrading", "loopreturns", "bounteous", "everlywell"],
+  "ashby": ["ninjatrader", "pariveda", "render", "temporal", "kin", "g2", "thoughtworks", "sondermind", "ramp", "moderntreasury", "harvey", "openai"]
+}

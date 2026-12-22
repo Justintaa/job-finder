@@ -1,0 +1,9 @@
+# Private: anyone with this can read your alerts
+settings.json
+
+# Your own list of jobs you've seen
+seen_jobs.json
+seen_jobs.tmp
+
+# Python leftovers
+__pycache__/
