@@ -317,10 +317,9 @@ def alert_new_jobs(channel, jobs):
     """Send an alert for each of the top 3 jobs, then one that counts the rest."""
     for job in jobs[:3]:                                          # the list is already sorted best first
         send_alert(channel, f"{job['title']} at {job['company']}",
-                   f"{job['location']}\n{label(job['score'])}", job["link"])
+                   f"{job['location']}\n{label(job['score'])}\nPay: {job['pay'] or 'not stated'}", job["link"])
     if len(jobs) > 3:
         send_alert(channel, f"{len(jobs) - 3} more new jobs", "Run the job finder to see them all.")
-
 
 # ---------- STEP 5: SHOW THE RESULTS ----------
 
