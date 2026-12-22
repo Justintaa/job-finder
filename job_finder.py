@@ -212,7 +212,26 @@ def find_skills(text):
     """List every skill we recognize in the text."""
     return [skill for skill, spellings in SKILL_SPELLINGS.items()
             if any(has_word(s, text) for s in spellings)]
-
+    
+def find_pay(text):
+    """Find the pay in a posting, like '$85,000 - $100,000'."""
+    for line in text.splitlines():                                # one line at a time
+        if not re.search(r"\b(pay|salary|compensation|USD)\b", line, re.I):
+            continue                                              # no pay words, so skip this line
+        amounts = re.findall(r"\$?(\d{2,3},\d{3})", line)         # the $ is optional now
+        real_pay = []
+        for amount in amounts:
+            number = int(amount.replace("$", "").replace(",", ""))
+            if number >= 30000:
+                real_pay.append("$" + amount)
+        amounts = real_pay
+        if amounts == []:
+            continue
+        if len(amounts) == 1:
+            return amounts[0]
+        else: 
+            return " - ".join(amounts[:2])
+    return None
 
 def students_only(text):
     """True if the job is only for people still in school."""
@@ -226,6 +245,7 @@ def check_job(job, profile):
     """Compare one job to your profile. Adds the results to the job."""
     required_text, optional_text = split_required_and_optional(job["text"])
     job["years"] = years_required(required_text)
+    job["pay"] = find_pay(job["text"])
 
     # Dealbreakers: any of these and the job is out.
     job["skip_reason"] = None
@@ -384,6 +404,7 @@ def main():
         print(f"   Years:   {years}")
         print(f"   Have:    {', '.join(job['have']) or 'none found'}")
         print(f"   Missing: {', '.join(job['missing']) or 'nothing'}")
+        print(f"   Pay:     {job['pay'] or ' not stated in posting'}")
         print(f"   Link:    {job['link']}")
 
     print(f"\n=== {len(rest)} {kind}long shots ===")
