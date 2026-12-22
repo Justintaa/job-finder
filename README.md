@@ -1,6 +1,6 @@
 # Job Finder
 
-A Python tool that checks company job pages every morning, filters out the jobs I'm not qualified for, and sends the new matches to my phone.
+A Python tool that checks company job pages every day, filters out the jobs I'm not qualified for, and sends the new matches to my phone.
 
 Job sites kept showing me "entry-level" roles that wanted 3 to 5 years of experience. Job Finder reads the whole posting, not just the title, and tells me why each job fits or doesn't.
 
@@ -33,7 +33,7 @@ It also explains what it skipped:
 5. **Remember:** saves the jobs it has already shown, so each run only shows new ones.
 6. **Alert:** sends the best new matches to my phone with [ntfy](https://ntfy.sh).
 
-GitHub Actions runs it every morning, so my computer doesn't have to be on.
+GitHub Actions runs it three times a day, so my computer doesn't have to be on. GitHub can start scheduled runs hours late, so one run a day wasn't reliable enough.
 
 ## Run it yourself
 

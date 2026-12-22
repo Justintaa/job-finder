@@ -1,9 +1,10 @@
-# Runs the job finder on GitHub's computers every morning, so your PC can be off.
+# Runs the job finder on GitHub's computers three times a day, so your PC can be off.
 name: Job finder
 
 on:
   schedule:
-    - cron: "17 8 * * *"             # 8:17 every morning
+    # GitHub can start these hours late, so there are three chances a day. Jobs are never sent twice.
+    - cron: "23 6,11,16 * * *"       # 6:23 AM, 11:23 AM and 4:23 PM
       timezone: "America/Chicago"
   workflow_dispatch:                 # adds a "Run workflow" button so you can start it yourself
 
